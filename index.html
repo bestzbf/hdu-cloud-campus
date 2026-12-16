@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="theme-color" content="#071723"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>云上杭电 · 下沙校区</title><meta name="description" content="杭州电子科技大学下沙校区三维漫游，七处 360° 全景、季节与昼夜体验，以及原创科幻小游戏。个人创作，非校方项目。">
+<link rel="stylesheet" href="screen.css"><link rel="preload" href="images/gate.jpg" as="image">
+</head><body>
+<main id="campus">
+<div id="fallback"></div><canvas id="world" aria-label="全景视野，拖动旋转，滚轮或双指缩放"></canvas>
+<div id="wash"></div>
+<header>
+<div class="word"><svg viewBox="0 0 50 50" width="48" height="48" aria-hidden="true"><circle cx="25" cy="25" r="23.8" stroke="currentColor" fill="none" stroke-width="1.4"/><path d="M7 30L25 8l18 22-18-11zM12 36l13-11 13 11-13-5zM22 39l3-4 3 4-3 3z" fill="currentColor"/></svg><div>杭州电子科技大学<small>XIASHA   /   云上杭电</small></div></div>
+<div class="actions"><button id="share" class="round" title="分享当前位置" aria-label="分享当前位置"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg></button><button class="round" id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button><button id="play" class="lite"><svg viewBox="0 0 24 24"><path d="M9 5h6c3 0 4.5 1.6 5 4l1.5 8c.4 3-2 4-4 2l-3-3h-5l-3 3c-2 2-4.4 1-4-2L4 9q1-4 5-4zM6 10h5M8.5 7.5v5M15 11h.1M17.5 9h.1"/></svg>夜航挑战</button></div>
+</header>
+<div id="tip">拖动环顾校园　·　双指或滚轮缩放</div>
+<div id="spinner" aria-live="polite">正在打开全景</div>
+<aside id="tools"><button id="spin" title="自动环顾" aria-label="自动环顾" class="round"><svg viewBox="0 0 24 24"><path d="M13 6c-6-1-10 2-10 5 0 3 4 5 9 5s9-2 9-5q0-2-3-4m-4 6l3 3-3 3"/></svg></button><button id="plus" aria-label="放大" class="round">＋</button><button id="minus" aria-label="缩小" class="round">−</button><button id="home" title="视角复位" aria-label="视角复位" class="round"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path id="needle" d="M12 5l3 12-3-2-3 2z" fill="currentColor"/></svg></button></aside>
+<section id="deck">
+<div id="loc"><div><div class="over" id="part"></div><h1 id="name"></h1></div><div id="time"></div></div>
+<nav id="stops" aria-label="选择地点"></nav>
+<footer><span>下沙校区　 /　360° 三维重建</span><span>个人创作 · 非校方项目</span></footer>
+</section>
+<dialog id="menu">
+<div class="over">HDU　/　ARCADE</div>
+<h2>夜航挑战</h2><p>来自虚拟裂隙的像素僵尸正在靠近。点击它们释放光脉冲，守住 45 秒。连续命中会提高得分。</p>
+<button id="solo" class="lite">单人开始 <b>↗</b></button><button id="host">创建双人房间</button><form id="join"><input id="code" aria-label="房间码" autocomplete="off" placeholder="输入房间码" maxlength="12" autocapitalize="characters"><button>加入</button></form>
+<small>双人模式经 EMQX 公共测试中继传送加密的游戏事件。仅与队友分享房间码，网络繁忙时连接可能中断。</small>
+<div id="net" aria-live="polite"></div><button class="link" id="return">返回校园</button>
+</dialog>
+<canvas id="arcade" hidden></canvas><button id="exit" class="round" aria-label="离开游戏" hidden>×</button>
+<dialog id="result"><small>夜航挑战　/　任务报告</small><h2 id="score"></h2><p id="detail"></p><button id="again" class="lite">再来一次</button><button id="back" class="link">返回校园</button></dialog>
+<div id="notice" role="status"></div>
+</main><script src="view.js"></script><script src="arcade.js"></script>
+</body></html>
