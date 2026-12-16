@@ -51,7 +51,7 @@ async function room(join){
   let [who,n,d]=JSON.parse(decode.decode(txt));
   if(nonce!==session||typeof who!=='string'||who===uid||!d||!Number.isSafeInteger(n)||!d.type||who!==other&&other)return;
   if(!other&&d.type!==(join?'ready':'hello'))return;
-  if(!other){other=who;last=now();wire={open:true,send:post};msg('队友已加入，正在加载…');if(!join)post({type:'ready'});await picture('dusk').catch(()=>{});if(nonce!==session)return;if(join)post({type:'loaded'});return}
+  if(!other){other=who;last=now();wire={open:true,send:post};msg('队友已加入，正在加载…');if(!join)post({type:'ready'});await picture('dusk-xs').catch(()=>{});if(nonce!==session)return;if(join)post({type:'loaded'});return}
   last=now();
   if(!join&&d.type==='loaded'&&!playing){clearTimeout(timeout);post({type:'start'});begin(true);return}
   if(join&&d.type==='start'&&!playing){clearTimeout(timeout);begin(true);return}

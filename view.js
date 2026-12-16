@@ -58,15 +58,17 @@ function center(i=index){
 const images=new Map();
 function picture(id){
  if(images.has(id))return images.get(id);
- let promise=new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=()=>{images.delete(id);reject(Error('全景加载失败'))};img.src='images/'+id+'.jpg'});
- images.set(id,promise);if(images.size>4)images.delete(images.keys().next().value);return promise
+ let promise=new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=()=>{images.delete(id);reject(Error('全景加载失败'))};img.src='images/'+id+'.webp'});
+ images.set(id,promise);if(images.size>6)images.delete(images.keys().next().value);return promise
 }
 function spinning(v){spin=v;$('spin').setAttribute('aria-pressed',String(v))}
 async function go(i,alt=false,keep=false){
  const st=stops[i],opt=st[6],id=alt&&opt?opt[2]:st[0],token=++flag;
  $('spinner').hidden=false;$('spinner').textContent='正在打开全景';spinning(false);
  try{
-  const img=await picture(id);if(token!==flag)return;
+  let quick=picture(id+'-xs'),full=picture(id);
+  const img=await Promise.any([quick,full]);if(token!==flag)return;
+  full.then(large=>{if(token===flag&&large!==activeImg)upload(large)}).catch(()=>{});
   if(activeImg&&!keep&&key!==id){world.animate([{filter:'blur(4px)',opacity:.35},{filter:'blur(0)',opacity:1}],{duration:480,easing:'ease-out'})}
   upload(img);if(!keep)center(i);key=id;index=i;chosen=alt;const name=st[1];
   $('name').textContent=name;$('part').textContent='0'+(i+1)+'　 /　'+st[2];
