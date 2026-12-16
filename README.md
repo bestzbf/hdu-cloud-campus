@@ -1,6 +1,6 @@
 # 走进杭电 · 下沙校区
 
-[在浏览器中开始漫游](https://bestzbf.github.io/hdu-cloud-campus/?v=71)
+[在浏览器中开始漫游](https://bestzbf.github.io/hdu-cloud-campus/?v=72)
 
 从南门走进校园，沿中轴穿过广场、绕到楼后，或在空中俯瞰月雅湖和运动场。底部的九个入口可以快速到达各处。到达后可以继续移动，右上角可切换日间和暮色。
 
